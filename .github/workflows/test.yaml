@@ -62,8 +62,8 @@ jobs:
             build: cargo install --locked --path .
           - directory: stak
             build: |
-              cargo install --locked stak-run@$(cargo metadata --format-version 1 --no-deps | jq -r '.packages[] | select(.name == "stak") | .version')
-              cargo build --profile release_test --package stak --package stak-compile --package stak-interpret --package stak-repl
+              cargo install --locked stak-run@$(cargo metadata --format-version 1 --no-deps | jq -r '.packages[] | select(.name == "stak-run") | .version')
+              cargo build --profile release_test --package stak-compile --package stak-repl --package stak-run --package stak-vm-run
             environment:
               - PATH=$PWD/target/release_test:$PATH
               - STAK_ROOT=$PWD
