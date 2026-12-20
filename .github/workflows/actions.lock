@@ -7,7 +7,7 @@ workflows:
     '.github/workflows/lint.yaml':
         - 'actions/checkout@v7.0.1'
         - 'golangci/golangci-lint-action@v9.3.0'
-        - 'lycheeverse/lychee-action@v2.9.0'
+        - 'raviqqe/muffy@v0.5.12'
         - 'streetsidesoftware/cspell-action@v10.0.0'
     '.github/workflows/release.yaml':
         - 'actions/checkout@v7.0.1'
@@ -17,6 +17,11 @@ workflows:
         - 'actions/setup-go@v7.1.0'
         - 'ruby/setup-ruby@v1.349.0'
 dependencies:
+    'actions/cache@v6.1.0':
+        ref: 'v6.1.0'
+        commit: 'sha1-55cc8345863c7cc4c66a329aec7e433d2d1c52a9'
+        owner_id: 44036562
+        repo_id: 215566462
     'actions/checkout@v7.0.1':
         ref: 'v7.0.1'
         commit: 'sha1-3d3c42e5aac5ba805825da76410c181273ba90b1'
@@ -37,11 +42,6 @@ dependencies:
         commit: 'sha1-e24998b8b67b290c2fa8b7c14fcfa7de2c5c9b8c'
         owner_id: 24697112
         repo_id: 209873006
-    'lycheeverse/lychee-action@v2.9.0':
-        ref: 'v2.9.0'
-        commit: 'sha1-e7477775783ea5526144ba13e8db5eec57747ce8'
-        owner_id: 74027027
-        repo_id: 320929718
     'raviqqe/goreleaser-action@v1.0.2':
         ref: 'v1.0.2'
         commit: 'sha1-2ec1f4c6dd2c754f5f9c7779e8de095c0cf64e62'
@@ -49,6 +49,13 @@ dependencies:
         repo_id: 918199623
         uses:
             - 'goreleaser/goreleaser-action@e24998b8b67b290c2fa8b7c14fcfa7de2c5c9b8c'
+    'raviqqe/muffy@v0.5.12':
+        ref: 'v0.5.12'
+        commit: 'sha1-fd5d831655a595eeae114a9178e8f04af4bd286a'
+        owner_id: 9584358
+        repo_id: 972941557
+        uses:
+            - 'actions/cache@v6.1.0'
     'ruby/setup-ruby@v1.349.0':
         ref: 'v1.349.0'
         commit: 'sha1-d04e0ade5751d863a3a446549819cebffb0a6973'
