@@ -3,6 +3,9 @@ require 'aruba/cucumber'
 # Cucumber substitutes example values into scenario outlines as replacement templates, so a
 # backslash followed by a backtick in a value expands into the text before a match. Substitute
 # values literally instead.
+#
+# TODO Remove this patch when the lock file has Gherkin 43, which includes the fix.
+# https://github.com/cucumber/gherkin/pull/697
 module Gherkin
   module Pickles
     class Compiler
