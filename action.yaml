@@ -9,4 +9,4 @@ runs:
   using: composite
   steps:
     - run: go -C "$GITHUB_ACTION_PATH" run ./cmd/agoa --strict "$GITHUB_WORKSPACE/features"
-      shell: bash
+      shell: sh
